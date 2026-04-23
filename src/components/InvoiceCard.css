@@ -22,7 +22,7 @@
 }
 
 .hash {
-  color: var(--text-body);
+  color: #7E88C3;
 }
 
 .invoice-date, .client-name {
@@ -36,7 +36,7 @@
 
 .invoice-total {
   font-weight: 700;
-  font-size: 16px;
+  font-size: 18px;
   color: var(--text-heading);
   text-align: right;
 }
@@ -72,9 +72,10 @@
   }
   .invoice-total { 
     grid-area: total; 
-    font-size: 16px; 
+    font-size: 20px; 
     text-align: left;
     margin-top: 4px;
+    letter-spacing: -0.25px;
   }
   .invoice-status { 
     grid-area: status; 

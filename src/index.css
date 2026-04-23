@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;700&display=swap');
 
 :root {
   /* Colors */
@@ -13,7 +13,7 @@
   --status-pending-text: #FF8F00;
   --status-pending-bg: rgba(255, 143, 0, 0.05);
 
-  --font-family: 'Inter', sans-serif;
+  --font-family: 'League Spartan', sans-serif;
   --transition-speed: 0.3s;
 }
 
@@ -57,7 +57,7 @@
 
   --input-bg: #1E2139;
   --input-border: #252945;
-  --input-focus: #9277FF;
+  --input-focus: #7C5DFA;
 
   --btn-secondary-bg: #252945;
   --btn-secondary-text: #DFE3FA;
@@ -69,6 +69,9 @@
 
   --status-draft-text: #DFE3FA;
   --status-draft-bg: rgba(223, 227, 250, 0.05);
+
+  /* Specific colors from screenshot */
+  --color-black: #0C0E16;
 }
 
 * {
@@ -139,6 +142,7 @@ button {
   font-weight: 700;
   font-size: 15px;
   letter-spacing: -0.25px;
+  line-height: normal;
   transition: all var(--transition-speed) ease;
   display: inline-flex;
   align-items: center;

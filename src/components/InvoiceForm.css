@@ -78,10 +78,17 @@
 
 .delete-item-btn {
   background: transparent;
-  padding-top: 24px; /* Align with inputs */
+  padding-top: 15px; /* Adjust for labels */
 }
 .delete-item-btn:hover svg {
   color: var(--color-danger) !important;
+}
+
+.right-actions-edit {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
 }
 
 .form-actions {
@@ -156,14 +163,23 @@
     grid-column: 1 / -1;
   }
   .item-row {
-    grid-template-columns: 1fr 1fr 1fr 24px;
-    grid-template-areas:
-      "name name name name"
-      "qty price total delete";
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 48px;
   }
-  .name-col { grid-area: name; }
-  .qty-col { grid-area: qty; }
-  .price-col { grid-area: price; }
-  .total-col { grid-area: total; }
-  .delete-item-btn { grid-area: delete; justify-self: end; }
+  .input-row-mobile {
+    display: grid;
+    grid-template-columns: 64px 100px 1fr 32px;
+    gap: 16px;
+    align-items: center;
+  }
+  .delete-item-btn {
+    padding-top: 24px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .item-total-text {
+    padding: 16px 0;
+  }
 }

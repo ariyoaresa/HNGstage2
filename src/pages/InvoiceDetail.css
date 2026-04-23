@@ -174,12 +174,13 @@
 }
 
 .table-footer {
+  background-color: var(--color-black);
+  color: #FFFFFF;
+  padding: 32px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 24px 32px;
-  background-color: #0C0E16;
-  color: white;
+  border-radius: 0 0 8px 8px;
 }
 
 .table-footer h2 {
@@ -188,12 +189,12 @@
 }
 
 .action-buttons-mobile {
-  background-color: var(--bg-card);
-  padding: 24px;
   display: flex;
   justify-content: center;
   gap: 8px;
-  margin-top: 24px;
+  padding: 24px;
+  background-color: var(--bg-card);
+  margin-top: 32px;
 }
 
 .hide-desktop {

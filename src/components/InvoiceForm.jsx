@@ -203,24 +203,26 @@ const InvoiceForm = ({ invoice, onClose, onSave }) => {
             {formData.items.map((item, index) => (
               <div className="item-row" key={item.id}>
                 <div className="input-group name-col">
-                  <label className="input-label hide-mobile">Item Name</label>
+                  <label className="input-label">Item Name</label>
                   <input type="text" className={`input-field ${errors[`item_${index}_name`] ? 'error' : ''}`} value={item.name} onChange={(e) => handleItemChange(index, 'name', e.target.value)} />
                 </div>
-                <div className="input-group qty-col">
-                  <label className="input-label hide-mobile">Qty.</label>
-                  <input type="number" className={`input-field ${errors[`item_${index}_quantity`] ? 'error' : ''}`} value={item.quantity} onChange={(e) => handleItemChange(index, 'quantity', e.target.value)} />
+                <div className="input-row-mobile">
+                  <div className="input-group qty-col">
+                    <label className="input-label">Qty.</label>
+                    <input type="number" className={`input-field ${errors[`item_${index}_quantity`] ? 'error' : ''}`} value={item.quantity} onChange={(e) => handleItemChange(index, 'quantity', e.target.value)} />
+                  </div>
+                  <div className="input-group price-col">
+                    <label className="input-label">Price</label>
+                    <input type="number" className={`input-field ${errors[`item_${index}_price`] ? 'error' : ''}`} value={item.price} onChange={(e) => handleItemChange(index, 'price', e.target.value)} />
+                  </div>
+                  <div className="input-group total-col">
+                    <label className="input-label">Total</label>
+                    <div className="item-total-text">{item.total.toFixed(2)}</div>
+                  </div>
+                  <button className="delete-item-btn" onClick={() => removeItem(index)} aria-label="Delete item">
+                    <Trash size={20} color="#888EB0" />
+                  </button>
                 </div>
-                <div className="input-group price-col">
-                  <label className="input-label hide-mobile">Price</label>
-                  <input type="number" className={`input-field ${errors[`item_${index}_price`] ? 'error' : ''}`} value={item.price} onChange={(e) => handleItemChange(index, 'price', e.target.value)} />
-                </div>
-                <div className="input-group total-col">
-                  <label className="input-label hide-mobile">Total</label>
-                  <div className="item-total-text">{item.total.toFixed(2)}</div>
-                </div>
-                <button className="delete-item-btn" onClick={() => removeItem(index)}>
-                  <Trash size={20} color="#888EB0" />
-                </button>
               </div>
             ))}
             {errors.general && <div className="error-msg text-sm mb-4">{errors.general}</div>}
@@ -229,13 +231,20 @@ const InvoiceForm = ({ invoice, onClose, onSave }) => {
         </div>
 
         <div className="form-actions">
-          <button className="btn btn-secondary" onClick={onClose}>{isEditing ? 'Cancel' : 'Discard'}</button>
-          <div className="right-actions">
-            {!isEditing && <button className="btn btn-dark" onClick={() => handleSubmit('draft')}>Save as Draft</button>}
-            <button className="btn btn-primary" onClick={() => handleSubmit(isEditing ? 'pending' : 'pending')}>
-              {isEditing ? 'Save Changes' : 'Save & Send'}
-            </button>
-          </div>
+          {!isEditing ? (
+            <>
+              <button className="btn btn-secondary" onClick={onClose}>Discard</button>
+              <div className="right-actions">
+                <button className="btn btn-dark" onClick={() => handleSubmit('draft')}>Save as Draft</button>
+                <button className="btn btn-primary" onClick={() => handleSubmit('pending')}>Save & Send</button>
+              </div>
+            </>
+          ) : (
+            <div className="right-actions-edit">
+              <button className="btn btn-secondary" onClick={onClose}>Cancel</button>
+              <button className="btn btn-primary" onClick={() => handleSubmit('pending')}>Save Changes</button>
+            </div>
+          )}
         </div>
       </div>
     </div>
