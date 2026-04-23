@@ -1,0 +1,169 @@
+.invoice-form-overlay {
+  position: fixed;
+  top: 0;
+  left: 103px; /* account for sidebar on desktop */
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  z-index: 40;
+}
+
+.invoice-form-container {
+  background-color: var(--bg-card);
+  width: 100%;
+  max-width: 716px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 10px 0 20px rgba(0,0,0,0.25);
+  border-radius: 0 20px 20px 0;
+}
+
+.invoice-form-container h2 {
+  padding: 56px 56px 40px 56px;
+  font-size: 24px;
+  letter-spacing: -0.5px;
+  color: var(--text-heading);
+}
+
+.form-scrollable {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 56px;
+}
+
+.form-section {
+  margin-bottom: 48px;
+}
+
+.form-section h4 {
+  color: var(--color-primary);
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.form-row-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+}
+
+.item-list h3 {
+  color: #777F98;
+  font-size: 18px;
+  margin-bottom: 24px;
+}
+
+.item-row {
+  display: grid;
+  grid-template-columns: 4fr 1fr 2fr 1fr 24px;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.item-total-text {
+  padding: 16px 0;
+  color: var(--text-body);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.delete-item-btn {
+  background: transparent;
+  padding-top: 24px; /* Align with inputs */
+}
+.delete-item-btn:hover svg {
+  color: var(--color-danger) !important;
+}
+
+.form-actions {
+  padding: 32px 56px;
+  background-color: var(--bg-card);
+  display: flex;
+  justify-content: space-between;
+  border-radius: 0 20px 20px 0;
+  box-shadow: 0px -10px 10px -10px rgba(0,0,0,0.1);
+}
+
+.right-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.mb-4 {
+  margin-bottom: 16px;
+}
+.text-sm {
+  font-size: 13px;
+}
+
+.form-header-mobile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 32px 24px 0 24px;
+  font-weight: 700;
+  color: var(--text-heading);
+  cursor: pointer;
+}
+
+.hash-form {
+  color: var(--text-body);
+}
+
+@media (max-width: 1024px) {
+  .invoice-form-overlay {
+    left: 0;
+    top: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .invoice-form-overlay {
+    top: 72px;
+  }
+  .invoice-form-container {
+    border-radius: 0;
+  }
+  .invoice-form-container h2 {
+    padding: 32px 24px 24px 24px;
+  }
+  .form-header-mobile {
+    padding-bottom: 0px;
+  }
+  .form-scrollable {
+    padding: 0 24px;
+  }
+  .form-actions {
+    padding: 24px;
+  }
+  .form-row-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .form-row-3 .input-group:last-child {
+    grid-column: 1 / -1;
+  }
+  .item-row {
+    grid-template-columns: 1fr 1fr 1fr 24px;
+    grid-template-areas:
+      "name name name name"
+      "qty price total delete";
+  }
+  .name-col { grid-area: name; }
+  .qty-col { grid-area: qty; }
+  .price-col { grid-area: price; }
+  .total-col { grid-area: total; }
+  .delete-item-btn { grid-area: delete; justify-self: end; }
+}

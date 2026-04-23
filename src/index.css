@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+:root {
+  /* Colors */
+  --color-primary: #7C5DFA;
+  --color-primary-light: #9277FF;
+  --color-danger: #EC5757;
+  --color-danger-light: #FF9797;
+  
+  /* Shared standard tokens */
+  --status-paid-text: #33D69F;
+  --status-paid-bg: rgba(51, 214, 159, 0.05); /* tweaked from 0.1 for subtle */
+  --status-pending-text: #FF8F00;
+  --status-pending-bg: rgba(255, 143, 0, 0.05);
+
+  --font-family: 'Inter', sans-serif;
+  --transition-speed: 0.3s;
+}
+
+[data-theme='light'] {
+  --bg-app: #F8F8FB;
+  --bg-card: #FFFFFF;
+  --bg-sidebar: #373B53;
+  
+  --text-heading: #0C0E16;
+  --text-body: #888EB0;
+  --text-body-dark: #858BB2;
+  
+  --border-color: #DFE3FA;
+
+  --input-bg: #FFFFFF;
+  --input-border: #DFE3FA;
+  --input-focus: #9277FF;
+
+  --btn-secondary-bg: #F9FAFE;
+  --btn-secondary-text: #7E88C3;
+  --btn-secondary-hover: #DFE3FA;
+  
+  --btn-dark-bg: #373B53;
+  --btn-dark-text: #888EB0;
+  --btn-dark-hover: #0C0E16;
+  
+  --status-draft-text: #373B53;
+  --status-draft-bg: rgba(55, 59, 83, 0.05);
+}
+
+[data-theme='dark'] {
+  --bg-app: #141625;
+  --bg-card: #1E2139;
+  --bg-sidebar: #1E2139;
+  
+  --text-heading: #FFFFFF;
+  --text-body: #DFE3FA;
+  --text-body-dark: #FFFFFF;
+
+  --border-color: #252945;
+
+  --input-bg: #1E2139;
+  --input-border: #252945;
+  --input-focus: #9277FF;
+
+  --btn-secondary-bg: #252945;
+  --btn-secondary-text: #DFE3FA;
+  --btn-secondary-hover: #FFFFFF;
+
+  --btn-dark-bg: #373B53;
+  --btn-dark-text: #DFE3FA;
+  --btn-dark-hover: #1E2139;
+
+  --status-draft-text: #DFE3FA;
+  --status-draft-bg: rgba(223, 227, 250, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-app);
+  color: var(--text-body);
+  transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+  min-height: 100vh;
+  margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-heading);
+  transition: color var(--transition-speed) ease;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-family);
+  border: none;
+  outline: none;
+}
+
+/* Global utility classes */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: 72px 24px;
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .app-container {
+    flex-direction: column;
+  }
+  .main-content {
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 32px 16px;
+  }
+}
+
+/* Buttons */
+.btn {
+  padding: 16px 24px;
+  border-radius: 24px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.25px;
+  transition: all var(--transition-speed) ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #FFF;
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-light);
+}
+
+.btn-danger {
+  background-color: var(--color-danger);
+  color: #FFF;
+}
+.btn-danger:hover {
+  background-color: var(--color-danger-light);
+}
+
+.btn-secondary {
+  background-color: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+}
+.btn-secondary:hover {
+  background-color: var(--btn-secondary-hover);
+}
+
+.btn-dark {
+  background-color: var(--btn-dark-bg);
+  color: var(--btn-dark-text);
+}
+.btn-dark:hover {
+  background-color: var(--btn-dark-hover);
+}
+
+/* Status Badge */
+.status-badge {
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: capitalize;
+}
+
+.status-badge::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-badge.paid {
+  color: var(--status-paid-text);
+  background-color: var(--status-paid-bg);
+}
+.status-badge.paid::before { background-color: var(--status-paid-text); }
+
+.status-badge.pending {
+  color: var(--status-pending-text);
+  background-color: var(--status-pending-bg);
+}
+.status-badge.pending::before { background-color: var(--status-pending-text); }
+
+.status-badge.draft {
+  color: var(--status-draft-text);
+  background-color: var(--status-draft-bg);
+}
+.status-badge.draft::before { background-color: var(--status-draft-text); }
+
+/* Inputs */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.input-label {
+  color: var(--btn-secondary-text);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+}
+.input-field {
+  padding: 16px 20px;
+  border-radius: 4px;
+  border: 1px solid var(--input-border);
+  background-color: var(--input-bg);
+  color: var(--text-heading);
+  font-family: var(--font-family);
+  font-size: 15px;
+  font-weight: 700;
+  transition: border-color var(--transition-speed) ease;
+  width: 100%;
+}
+.input-field:focus {
+  border-color: var(--input-focus);
+  outline: none;
+}
+.input-field.error {
+  border-color: var(--color-danger);
+}
+.error-msg {
+  color: var(--color-danger);
+  font-weight: 500;
+}
